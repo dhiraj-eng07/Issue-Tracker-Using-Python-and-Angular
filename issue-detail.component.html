@@ -1,0 +1,33 @@
+<div *ngIf="issue" class="issue-detail-container">
+  <div class="detail-header">
+    <h3>{{ issue.title }}</h3>
+    <span class="issue-id">#{{ issue.id }}</span>
+  </div>
+
+  <div class="detail-body">
+    <p class="description">{{ issue.description }}</p>
+
+    <div class="metadata">
+      <div class="meta-item">
+        <strong>Status:</strong>
+        <span [class]="'status ' + getStatusClass(issue.status)">{{ issue.status }}</span>
+      </div>
+      <div class="meta-item">
+        <strong>Priority:</strong>
+        <span [class]="'priority ' + getPriorityClass(issue.priority)">{{ issue.priority }}</span>
+      </div>
+      <div class="meta-item">
+        <strong>Assignee:</strong>
+        <span>{{ issue.assignee }}</span>
+      </div>
+      <div class="meta-item">
+        <strong>Created:</strong>
+        <span>{{ issue.createdAt | date:'medium' }}</span>
+      </div>
+      <div class="meta-item">
+        <strong>Last Updated:</strong>
+        <span>{{ issue.updatedAt | date:'medium' }}</span>
+      </div>
+    </div>
+  </div>
+</div>

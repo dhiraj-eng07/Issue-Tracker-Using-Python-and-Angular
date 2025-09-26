@@ -1,0 +1,48 @@
+<form (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label for="title">Title *</label>
+    <input type="text" id="title" [(ngModel)]="formData.title" name="title" required>
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description *</label>
+    <textarea id="description" [(ngModel)]="formData.description" name="description" rows="4" required></textarea>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="status">Status</label>
+      <select id="status" [(ngModel)]="formData.status" name="status">
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="closed">Closed</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Priority</label>
+      <select id="priority" [(ngModel)]="formData.priority" name="priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="assignee">Assignee</label>
+    <select id="assignee" [(ngModel)]="formData.assignee" name="assignee">
+      <option value="Unassigned">Unassigned</option>
+      <option value="Alice Johnson">Alice Johnson</option>
+      <option value="Bob Smith">Bob Smith</option>
+      <option value="Carol Davis">Carol Davis</option>
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+    <button type="submit" class="btn btn-primary" [disabled]="!isValid()">
+      {{ issue ? 'Update' : 'Create' }} Issue
+    </button>
+  </div>
+</form>

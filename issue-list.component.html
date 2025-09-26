@@ -1,0 +1,131 @@
+<div class="issue-tracker">
+  <div class="header">
+    <h1>Issue Tracker</h1>
+    <button class="btn btn-primary" (click)="createIssue()">Create Issue</button>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters">
+    <div class="search-box">
+      <input type="text" [(ngModel)]="filterOptions.search" 
+             placeholder="Search issues..." (input)="onSearch()">
+    </div>
+    
+    <div class="filter-group">
+      <select [(ngModel)]="filterOptions.status" (change)="onFilterChange()">
+        <option value="all">All Status</option>
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="closed">Closed</option>
+      </select>
+
+      <select [(ngModel)]="filterOptions.priority" (change)="onFilterChange()">
+        <option value="all">All Priority</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <select [(ngModel)]="filterOptions.assignee" (change)="onFilterChange()">
+        <option *ngFor="let assignee of assigneeOptions" [value]="assignee">
+          {{ assignee === 'all' ? 'All Assignees' : assignee }}
+        </option>
+      </select>
+
+      <select [(ngModel)]="filterOptions.sortBy" (change)="onSortChange()">
+        <option *ngFor="let option of sortOptions" [value]="option.value">
+          Sort by {{ option.label }}
+        </option>
+      </select>
+
+      <select [(ngModel)]="filterOptions.sortOrder" (change)="onSortChange()">
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Issues Table -->
+  <div class="issues-table">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th>Assignee</th>
+          <th>Last Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let issue of issues" 
+            (click)="selectIssue(issue)"
+            [class.selected]="selectedIssue?.id === issue.id">
+          <td>{{ issue.id }}</td>
+          <td class="title">{{ issue.title }}</td>
+          <td>
+            <span [class]="'status ' + getStatusClass(issue.status)">
+              {{ issue.status }}
+            </span>
+          </td>
+          <td>
+            <span [class]="'priority ' + getPriorityClass(issue.priority)">
+              {{ issue.priority }}
+            </span>
+          </td>
+          <td>{{ issue.assignee }}</td>
+          <td>{{ issue.updatedAt | date:'short' }}</td>
+          <td>
+            <button class="btn btn-edit" (click)="editIssue(issue, $event)">
+              Edit
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="issues.length === 0">
+          <td colspan="7" class="no-issues">No issues found</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button [disabled]="currentPage === 1" 
+              (click)="onPageChange(currentPage - 1)">Previous</button>
+      
+      <span>Page {{ currentPage }} of {{ totalPages }} ({{ totalItems }} total issues)</span>
+      
+      <button [disabled]="currentPage === totalPages" 
+              (click)="onPageChange(currentPage + 1)">Next</button>
+      
+      <select [(ngModel)]="filterOptions.pageSize" (change)="onPageSizeChange()">
+        <option value="5">5 per page</option>
+        <option value="10">10 per page</option>
+        <option value="20">20 per page</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Issue Detail Drawer -->
+  <div class="drawer" [class.open]="selectedIssue">
+    <div class="drawer-content">
+      <button class="close-btn" (click)="closeDetail()">×</button>
+      <h2>Issue Details</h2>
+      <pre>{{ selectedIssue | json }}</pre>
+    </div>
+  </div>
+
+  <!-- Issue Form Modal -->
+  <div class="modal" [class.open]="showIssueForm">
+    <div class="modal-content">
+      <h2>{{ editingIssue ? 'Edit Issue' : 'Create New Issue' }}</h2>
+      
+      <app-issue-form 
+        [issue]="editingIssue"
+        (submit)="onFormSubmit($event)"
+        (cancel)="onFormCancel()">
+      </app-issue-form>
+    </div>
+  </div>
+</div>
